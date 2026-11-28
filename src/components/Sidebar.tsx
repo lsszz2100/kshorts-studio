@@ -14,9 +14,10 @@ import {
   Calendar,
   Crown,
   Coins,
+  Clapperboard,
 } from 'lucide-react';
 
-export type NavTab = 'dashboard' | 'create' | 'video-to-shorts' | 'autopilot' | 'ai-settings' | 'projects' | 'templates' | 'publish' | 'help';
+export type NavTab = 'dashboard' | 'create' | 'drama' | 'video-to-shorts' | 'autopilot' | 'ai-settings' | 'projects' | 'templates' | 'publish' | 'help';
 
 interface SidebarProps {
   currentTab: NavTab;
@@ -54,7 +55,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const menuItems: { id: NavTab; label: string; icon: React.ComponentType<{ className?: string }>; badge?: string | number }[] = [
     { id: 'dashboard', label: '대시보드', icon: LayoutDashboard },
     { id: 'create', label: '쇼츠 자동 제작', icon: Video },
-    { id: 'video-to-shorts', label: '영상 분석 쇼츠', icon: Film, badge: 'NEW' },
+    { id: 'drama', label: 'AI 숏드라마', icon: Clapperboard, badge: 'NEW' },
+    { id: 'video-to-shorts', label: '영상 분석 쇼츠', icon: Film },
     { id: 'autopilot', label: '예약 발행 (Auto-Pilot)', icon: Zap, badge: '무인 자동' },
     { id: 'ai-settings', label: 'AI 및 엔진 설정', icon: Bot },
     { id: 'projects', label: '작성글/영상 관리', icon: FolderOpen, badge: projectCount > 0 ? projectCount : undefined },

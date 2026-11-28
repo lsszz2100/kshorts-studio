@@ -17,6 +17,21 @@ export const electronAPI = {
     return () => ipcRenderer.removeListener('render-progress', handler);
   },
 
+  // 숏드라마 모드
+  dramaMeta: (): Promise<{ genres: Array<{ id: string; label: string; guide: string }>; styles: Array<{ id: string; label: string }> }> => ipcRenderer.invoke('drama-meta'),
+  dramaList: (): Promise<any[]> => ipcRenderer.invoke('drama-list'),
+  dramaGenerateScript: (req: { seriesId?: string; idea: string; genre: string; style: string; targetSeconds: number; extra?: string; continueFrom?: number }): Promise<{ success: boolean; seriesId?: string; episode?: any; error?: string }> =>
+    ipcRenderer.invoke('drama-generate-script', req),
+  dramaSaveEpisode: (seriesId: string, episode: any): Promise<{ success: boolean; episode?: any; error?: string }> => ipcRenderer.invoke('drama-save-episode', { seriesId, episode }),
+  dramaRender: (seriesId: string, episodeNo: number): Promise<{ success: boolean; videoPath?: string; thumbnailPath?: string; duration?: number; imageEngine?: string; fallbackImages?: number; episode?: any; error?: string }> =>
+    ipcRenderer.invoke('drama-render', { seriesId, episodeNo }),
+  dramaDelete: (seriesId: string): Promise<{ success: boolean }> => ipcRenderer.invoke('drama-delete', seriesId),
+  onDramaProgress: (callback: (data: { seriesId: string; episode: number; step: string; percent: number; message: string }) => void) => {
+    const handler = (_: any, data: any) => callback(data);
+    ipcRenderer.on('drama-progress', handler);
+    return () => ipcRenderer.removeListener('drama-progress', handler);
+  },
+
   // Project Management
   getProjects: (): Promise<ShortsProject[]> => ipcRenderer.invoke('get-projects'),
   saveProject: (project: ShortsProject): Promise<void> => ipcRenderer.invoke('save-project', project),

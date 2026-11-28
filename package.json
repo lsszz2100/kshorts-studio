@@ -88,6 +88,8 @@
       "node_modules/ffprobe-static/**",
       "public/bgm/**",
       "public/sfx/**",
+      "public/sfx_drama/**",
+      "public/fonts/**",
       "dist/bgm/**",
       "dist/sfx/**"
     ]
