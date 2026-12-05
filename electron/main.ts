@@ -4189,7 +4189,11 @@ interface DramaSeriesFile { id: string; title: string; genre: string; style: str
 function readDramaSeries(id: string): DramaSeriesFile | null {
   const sid = safeSeriesId(id);
   if (!sid) return null;
-  try { return JSON.parse(fs.readFileSync(path.join(DRAMA_DIR, sid, 'series.json'), 'utf8')); } catch { return null; }
+  try {
+    const s = JSON.parse(fs.readFileSync(path.join(DRAMA_DIR, sid, 'series.json'), 'utf8'));
+    s.id = sid;   // 파일 속 id가 아니라 검사한 폴더 이름으로 경로를 만든다 (고쳐진 파일로 다른 폴더에 쓰지 않게)
+    return s;
+  } catch { return null; }
 }
 function writeDramaSeries(s: DramaSeriesFile): void {
   const sid = safeSeriesId(s.id);
