@@ -20,6 +20,3 @@ AGENTS.md
 GEMINI.md
 DEVELOPMENT_STANDARDS.md
 docs/kmong/
-scripts/qa/drama_ui/*.png
-scripts/qa/drama_ui/bundle.js
-scripts/qa/drama_ui/app.css

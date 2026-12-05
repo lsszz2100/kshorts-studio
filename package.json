@@ -1,6 +1,6 @@
 {
   "name": "kshorts-desktop",
-  "version": "1.4.17",
+  "version": "1.4.18",
   "description": "K-Shorts Studio - 한국어 AI 쇼츠 자동화 제작 데스크톱 프로그램",
   "author": "K-Shorts Studio Team",
   "main": "dist-electron/main.cjs",
@@ -88,8 +88,6 @@
       "node_modules/ffprobe-static/**",
       "public/bgm/**",
       "public/sfx/**",
-      "public/sfx_drama/**",
-      "public/fonts/**",
       "dist/bgm/**",
       "dist/sfx/**"
     ]

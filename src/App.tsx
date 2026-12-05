@@ -32,7 +32,6 @@ const UpdateModal = lazy(() => import('./components/UpdateModal').then((m) => ({
 const BatchGeneratorModal = lazy(() => import('./components/BatchGeneratorModal').then((m) => ({ default: m.BatchGeneratorModal })));
 const LongToShortsModal = lazy(() => import('./components/LongToShortsModal').then((m) => ({ default: m.LongToShortsModal })));
 const VideoToShortsPage = lazy(() => import('./components/VideoToShortsPage').then((m) => ({ default: m.VideoToShortsPage })));
-const DramaStudioPage = lazy(() => import('./components/DramaStudioPage').then((m) => ({ default: m.DramaStudioPage })));
 const PublishCalendarModal = lazy(() => import('./components/PublishCalendarModal').then((m) => ({ default: m.PublishCalendarModal })));
 import { TokenRechargeModal } from './components/TokenRechargeModal';
 
@@ -681,7 +680,6 @@ export default function App() {
               {currentTab === 'dashboard' && '대시보드 개요'}
               {currentTab === 'create' && 'AI 쇼츠 자동 제작 스튜디오'}
               {currentTab === 'video-to-shorts' && '🎬 사용자 영상 분석 쇼츠 제작 스튜디오'}
-              {currentTab === 'drama' && '🎭 AI 숏드라마 스튜디오'}
               {currentTab === 'autopilot' && 'AI 오토파일럿 완전 자동 예약 발행'}
               {currentTab === 'ai-settings' && 'AI 모델 및 API 설정'}
               {currentTab === 'projects' && '작성글 및 비디오 보관함'}
@@ -988,7 +986,6 @@ export default function App() {
             )}
 
             {/* Video-to-Shorts Analysis Studio Tab */}
-            {currentTab === 'drama' && <DramaStudioPage />}
             {currentTab === 'video-to-shorts' && (
               <VideoToShortsPage
                 onNavigate={setCurrentTab}

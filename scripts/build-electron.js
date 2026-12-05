@@ -37,8 +37,7 @@ function compileTsFile(filePath, outPath, editionChanged) {
       sourceMap: false,
     },
   });
-  // 패키지가 "type": "module" 이라 CommonJS 산출물끼리는 .cjs 로 불러야 한다
-  fs.writeFileSync(outPath, result.outputText.replace(/require\("\.\/drama"\)/g, 'require("./drama.cjs")'), 'utf8');
+  fs.writeFileSync(outPath, result.outputText, 'utf8');
   return true;
 }
 
@@ -60,11 +59,10 @@ async function build() {
   const c2 = compileTsFile(mainTs, path.join(distDir, 'main.js'), editionChanged);
   const c3 = compileTsFile(preloadTs, path.join(distDir, 'preload.cjs'), editionChanged);
   const c4 = compileTsFile(preloadTs, path.join(distDir, 'preload.js'), editionChanged);
-  const c5 = compileTsFile(path.resolve('electron/drama.ts'), path.join(distDir, 'drama.cjs'), editionChanged);
 
   fs.writeFileSync(markerPath, BUILD_MARK, 'utf8');
   console.log(`[build-electron] edition = ${EDITION}, license server ${LICENSE_SERVER ? '설정됨' : '없음'}`);
-  if (c1 || c2 || c3 || c4 || c5) {
+  if (c1 || c2 || c3 || c4) {
     console.log('⚡ Electron main & preload built successfully (100% Cross-Platform Node Engine).');
   } else {
     console.log('⚡ Electron main & preload up-to-date (cached, 0ms).');
