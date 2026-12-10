@@ -212,3 +212,12 @@ kshorts-app/
 ## 📄 라이선스
 
 [MIT](LICENSE)
+
+---
+
+## ⭐ 도움이 되셨다면
+
+- **Star**를 눌러 주세요. GitHub 검색에서 다른 크리에이터가 이 저장소를 찾는 데 가장 큰 힘입니다.
+- 렌더가 실패하거나 프리셋이 어긋나면 **이슈**로 남겨 주세요. 기능 시험(`node scripts/test-features-runtime.js`, 377개)이 몇 초면 돌아 같은 날에 확인해 고칠 수 있습니다.
+
+[![GitHub stars](https://img.shields.io/github/stars/lsszz2100/kshorts-studio?style=social)](https://github.com/lsszz2100/kshorts-studio) [![GitHub forks](https://img.shields.io/github/forks/lsszz2100/kshorts-studio?style=social)](https://github.com/lsszz2100/kshorts-studio/forks)

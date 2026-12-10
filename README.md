@@ -214,3 +214,12 @@ kshorts-app/
 ## 📄 License
 
 [MIT](LICENSE)
+
+---
+
+## ⭐ If this saves you a render
+
+- **Star the repository.** Stars are how other creators find it in GitHub search, and they are the first thing a new visitor checks.
+- **Open an issue** when a render fails or a preset misses. The feature suite (`node scripts/test-features-runtime.js`, 377 checks) runs in seconds, so a fix can be verified the same day.
+
+[![GitHub stars](https://img.shields.io/github/stars/lsszz2100/kshorts-studio?style=social)](https://github.com/lsszz2100/kshorts-studio) [![GitHub forks](https://img.shields.io/github/forks/lsszz2100/kshorts-studio?style=social)](https://github.com/lsszz2100/kshorts-studio/forks)
