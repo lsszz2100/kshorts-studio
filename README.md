@@ -27,6 +27,7 @@ Windows desktop app · Electron + React + TypeScript · FFmpeg / libass
 - [Screens](#-screens)
 - [Features](#-features)
 - [Pipeline](#-pipeline)
+- [Recorded audio packs](#-recorded-audio-packs)
 - [Development](#-development)
 - [Building the installer](#-building-the-installer)
 - [License keys and admin edition](#-license-keys-and-admin-edition)
@@ -132,6 +133,18 @@ flowchart LR
     F --> H[9:16 MP4 + thumbnail]
     H --> I[YouTube upload · first comment]
 ```
+
+---
+
+## 🎧 Recorded audio packs
+
+The music and SFX in this repository are synthesized by its own scripts (`scripts/generate-bgm.js`, `scripts/generate-sfx.js`). When a video needs recorded material instead — longer ambience beds to sit under narration, UI clicks, or voice lines in other languages — we publish royalty-free packs that allow commercial use without attribution:
+
+- [Game Audio Kit Vol. 3](https://ranker41.gumroad.com/l/game-audio-kit-vol3) — 21 ambience and menu music beds (60–180 s, loop edits on 20 of them), 50 UI and world SFX, 350 UI voice lines and 84 narration lines in seven languages. $5.99
+- [Game Audio Kit — Complete Bundle](https://ranker41.gumroad.com/l/game-audio-kit-bundle) — Vol. 1 + 2 + 3, 1,400+ files. $12
+- [Free lofi sample](https://ranker41.gumroad.com/l/free-lofi-bgm-sample) — one track ("2AM Desk"), full version and seamless loop. $0
+
+These are our own products and each pack ships a license file. The free track is enough to check whether the audio survives your FFmpeg chain before buying anything.
 
 ---
 

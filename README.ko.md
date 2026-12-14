@@ -25,6 +25,7 @@ Windows 데스크톱 프로그램 · Electron + React + TypeScript · FFmpeg / l
 - [화면 둘러보기](#-화면-둘러보기)
 - [주요 기능](#-주요-기능)
 - [제작 흐름](#-제작-흐름)
+- [음원 팩](#-음원-팩)
 - [개발 실행](#-개발-실행)
 - [설치 프로그램 빌드](#-설치-프로그램-빌드)
 - [라이선스 키와 관리자 판](#-라이선스-키와-관리자-판)
@@ -130,6 +131,18 @@ flowchart LR
     F --> H[9:16 MP4 + 썸네일]
     H --> I[YouTube 업로드 · 첫 댓글]
 ```
+
+---
+
+## 🎧 음원 팩
+
+이 저장소의 음악과 효과음은 자체 스크립트(`scripts/generate-bgm.js`, `scripts/generate-sfx.js`)로 합성합니다. 대신 녹음된 음원이 필요할 때 — 내레이션 아래 깔 긴 앰비언스, UI 클릭음, 다른 언어 음성 — 를 위해 출처 표기 없이 상업적으로 쓸 수 있는 팩을 직접 만들어 판매합니다.
+
+- [Game Audio Kit Vol. 3](https://ranker41.gumroad.com/l/game-audio-kit-vol3) — 앰비언스·메뉴 음악 21곡(60~180초, 20곡은 무한루프 편집), UI·월드 효과음 50종, 7개 언어 UI 음성 350개와 내레이션 84개. $5.99
+- [Game Audio Kit — 통합 번들](https://ranker41.gumroad.com/l/game-audio-kit-bundle) — Vol. 1 + 2 + 3, 1,400개 이상. $12
+- [무료 로파이 샘플](https://ranker41.gumroad.com/l/free-lofi-bgm-sample) — "2AM Desk" 1곡, 원본과 무한루프 버전. $0
+
+모두 직접 만든 상품이고 각 팩에 라이선스 파일이 들어 있습니다. 무료 곡 하나로 FFmpeg 합성 단계에서 문제가 없는지 먼저 확인할 수 있습니다.
 
 ---
 
