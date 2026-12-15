@@ -142,6 +142,7 @@ The music and SFX in this repository are synthesized by its own scripts (`script
 
 - [Game Audio Kit Vol. 3](https://ranker41.gumroad.com/l/game-audio-kit-vol3) — 21 ambience and menu music beds (60–180 s, loop edits on 20 of them), 50 UI and world SFX, 350 UI voice lines and 84 narration lines in seven languages. $5.99
 - [Game Audio Kit — Complete Bundle](https://ranker41.gumroad.com/l/game-audio-kit-bundle) — Vol. 1 + 2 + 3, 1,400+ files. $12
+- [Vol. 1–4 Complete Bundle on itch.io](https://aiinnovationstudio.itch.io/game-audio-kit-complete-bundle) — all four volumes in one download (1.27 GB), $12.99 minimum with the option to pay more. Demo reel on the page.
 - [Free lofi sample](https://ranker41.gumroad.com/l/free-lofi-bgm-sample) — one track ("2AM Desk"), full version and seamless loop. $0
 
 These are our own products and each pack ships a license file. The free track is enough to check whether the audio survives your FFmpeg chain before buying anything.
