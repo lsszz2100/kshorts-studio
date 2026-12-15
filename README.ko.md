@@ -140,6 +140,7 @@ flowchart LR
 
 - [Game Audio Kit Vol. 3](https://ranker41.gumroad.com/l/game-audio-kit-vol3) — 앰비언스·메뉴 음악 21곡(60~180초, 20곡은 무한루프 편집), UI·월드 효과음 50종, 7개 언어 UI 음성 350개와 내레이션 84개. $5.99
 - [Game Audio Kit — 통합 번들](https://ranker41.gumroad.com/l/game-audio-kit-bundle) — Vol. 1 + 2 + 3, 1,400개 이상. $12
+- [Vol. 1~4 통합 번들 — itch.io](https://aiinnovationstudio.itch.io/game-audio-kit-complete-bundle) — 4개 팩 전체를 한 번에(1.27GB), 최소 $12.99에 원하는 금액 더 내기 선택 가능. 페이지에서 데모를 들을 수 있습니다.
 - [무료 로파이 샘플](https://ranker41.gumroad.com/l/free-lofi-bgm-sample) — "2AM Desk" 1곡, 원본과 무한루프 버전. $0
 
 모두 직접 만든 상품이고 각 팩에 라이선스 파일이 들어 있습니다. 무료 곡 하나로 FFmpeg 합성 단계에서 문제가 없는지 먼저 확인할 수 있습니다.
