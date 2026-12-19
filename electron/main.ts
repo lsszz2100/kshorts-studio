@@ -20,6 +20,10 @@ import type {
 
 // 포털 서비스 이름(한글 상표명)은 저장소 검색에 걸리지 않게 이스케이프로만 둔다. 화면에는 원래 이름이 나온다.
 const PORTAL_KO = '\uB124\uC774\uBC84';
+
+// 자막 키워드·숫자 강조용 공통 정규식 (buildAssSubtitles·buildSfxTrack 공용)
+const KEYWORD_HIGHLIGHT_REGEX_SOURCE = /(\d+[\w%개가지분초원배호건년월일]*|[!⚡🔥🚨📌💡★]|\b(?:비밀|꿀팁|성공|습관|방법|인생|충격|주의|절대|특징|이유|핵심|진실|법칙|시작|결과|발견|기적|돈|부자|위험|경고|필수|대박|레전드|폭망|역대급|소름|반전|1등|상위1%|무조건|진짜|확인|완전|최악|최고|비결|해결|정답|차이|원인|실수|도움|변화|도전|꿀잼|인기|화제|포기|극복)\b)/.source;
+
 const execAsync = promisify(exec);
 const execFileAsync = promisify(execFile);
 
@@ -3114,7 +3118,7 @@ function buildAssSubtitles(
       // Keywords and numbers emphasis across all sentences
       const enableHighlight = options.highlightKeywords !== false;
       if (enableHighlight) {
-        const keywordPattern = /(\d+[\w%개가지분초원배호건년월일]*|[!⚡🔥🚨📌💡★]|\b(?:비밀|꿀팁|성공|습관|방법|인생|충격|주의|절대|특징|이유|핵심|진실|법칙|시작|결과|발견|기적|돈|부자|위험|경고|필수|대박|레전드|폭망|역대급|소름|반전|1등|상위1%|무조건|진짜|확인|완전|최악|최고|비결|해결|정답|차이|원인|실수|도움|변화|도전|꿀잼|인기|화제|포기|극복)\b)/g;
+        const keywordPattern = new RegExp(KEYWORD_HIGHLIGHT_REGEX_SOURCE, 'g');
         formattedText = formattedText.replace(keywordPattern, `{\\c${keywordHighlightColor}}$1${baseColorTag}`);
       }
 
@@ -3489,7 +3493,7 @@ async function buildSfxTrack(
     if (options?.vttContent && options?.syncHighlightSfx !== false) {
       const parsedCues = parseVttToCues(options.vttContent);
       let lastKeywordSfxMs = -3000; // 2.8s cooldown
-      const keywordRegex = /(\d+[\w%개가지분초원배호건년월일]*|[!⚡🔥🚨📌💡★]|\b(?:비밀|꿀팁|성공|습관|방법|인생|충격|주의|절대|특징|이유|핵심|진실|법칙|시작|결과|발견|기적|돈|부자|위험|경고|필수|대박|레전드|폭망|역대급|소름|반전|1등|상위1%|무조건|진짜|확인|완전|최악|최고|비결|해결|정답|차이|원인|실수|도움|변화|도전|꿀잼|인기|화제|포기|극복)\b)/;
+      const keywordRegex = new RegExp(KEYWORD_HIGHLIGHT_REGEX_SOURCE);
 
       for (const cue of parsedCues) {
         // Skip first 2.5s and last 1.5s
@@ -4608,8 +4612,8 @@ ipcMain.handle('show-in-folder', async (_, filePath: string) => {
     }
     const dir = path.dirname(cleanPath);
     if (fs.existsSync(dir)) {
-      shell.openPath(dir);
-      return true;
+      const err = await shell.openPath(dir);
+      return !err;
     }
   }
   return false;
@@ -4623,8 +4627,8 @@ ipcMain.handle('open-video-file', async (_, filePath: string) => {
     const cleanPath = path.resolve(filePath.replace(/^file:\/\//i, ''));
     if (!OPENABLE_MEDIA_EXTENSIONS.has(path.extname(cleanPath).toLowerCase())) return false;
     if (fs.existsSync(cleanPath)) {
-      await shell.openPath(cleanPath);
-      return true;
+      const err = await shell.openPath(cleanPath);
+      return !err;
     }
   }
   return false;
@@ -6064,12 +6068,38 @@ ipcMain.handle('publish-to-tiktok', async (_, { videoPath, title, accessToken })
   }
 });
 
-ipcMain.handle('open-external-url', async (_, url: string) => {
-  if (url && (url.startsWith('http://') || url.startsWith('https://'))) {
-    await shell.openExternal(url);
-    return true;
+// ---- 외부 URL / 프로젝트 ID 검증 헬퍼 ----
+function parseSafeExternalUrl(rawUrl: unknown): URL | null {
+  if (typeof rawUrl !== 'string') return null;
+  try {
+    const parsed = new URL(rawUrl);
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return null;
+    if (parsed.username || parsed.password) return null;
+    return parsed;
+  } catch {
+    return null;
   }
-  return false;
+}
+
+function isSafeExternalUrl(rawUrl: string): boolean {
+  return parseSafeExternalUrl(rawUrl) !== null;
+}
+
+function sanitizeProjectId(raw: unknown): string {
+  return typeof raw === 'string' ? raw.replace(/[^A-Za-z0-9_-]/g, '') : '';
+}
+
+function isPathInside(baseDir: string, targetPath: string): boolean {
+  const relative = path.relative(path.resolve(baseDir), path.resolve(targetPath));
+  return relative !== '' && !relative.startsWith('..') && !path.isAbsolute(relative);
+}
+// ---- 외부 URL / 프로젝트 ID 검증 헬퍼 끝 ----
+
+ipcMain.handle('open-external-url', async (_, url: string) => {
+  const parsed = parseSafeExternalUrl(url);
+  if (!parsed) return false;
+  await shell.openExternal(parsed.toString());
+  return true;
 });
 
 // ----------------------------------------------------
@@ -6079,19 +6109,24 @@ ipcMain.handle('export-multi-platform-bundle', async (_, { projectId, videoPath,
   try {
     const settings = getStoredSettings();
     const outputBase = settings.outputDirectory || OUTPUT_DIR;
-    const exportFolder = path.join(outputBase, `multi_platform_${projectId || Date.now()}`);
+    const safeProjectId = sanitizeProjectId(projectId) || Date.now();
+    const exportFolder = path.join(outputBase, `multi_platform_${safeProjectId}`);
+    if (!isPathInside(outputBase, exportFolder)) {
+      return { success: false, error: '잘못된 프로젝트 ID입니다.' };
+    }
+    if (typeof videoPath !== 'string' || !fs.existsSync(videoPath)) {
+      return { success: false, error: '내보낼 영상 파일을 찾을 수 없습니다.' };
+    }
     fs.mkdirSync(exportFolder, { recursive: true });
 
     // Copy video file & thumbnail
     const targetVideo = path.join(exportFolder, 'video_shorts.mp4');
-    if (fs.existsSync(videoPath)) {
-      fs.copyFileSync(videoPath, targetVideo);
-    }
+    fs.copyFileSync(videoPath, targetVideo);
 
     const targetThumb = path.join(exportFolder, 'thumbnail.jpg');
     const sourceThumbCandidates = [
       videoPath.replace(/\.mp4$/i, '_thumbnail.jpg'),
-      path.join(path.dirname(videoPath), `${projectId}_thumbnail.jpg`),
+      path.join(path.dirname(videoPath), `${safeProjectId}_thumbnail.jpg`),
     ];
     for (const st of sourceThumbCandidates) {
       if (fs.existsSync(st)) {

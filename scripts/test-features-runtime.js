@@ -1302,6 +1302,58 @@ console.log('\n--- 라이선스: 서버 장부 클라이언트 / 선차감·환�
   }
 }
 
+console.log('\n--- [테스트 38] 외부 URL, 프로젝트 ID, 내보내기 경로 및 파일 열기 검증 ---');
+{
+  const path = require('path');
+  const ts = require('typescript');
+  const start = mainTsSource.indexOf('// ---- 외부 URL / 프로젝트 ID 검증 헬퍼 ----');
+  const end = mainTsSource.indexOf('// ---- 외부 URL / 프로젝트 ID 검증 헬퍼 끝 ----');
+  assert(start >= 0 && end > start, '외부 URL / 프로젝트 ID 검증 헬퍼 추출');
+  const js = ts.transpileModule(
+    mainTsSource.slice(start, end) + '\nmodule.exports = { isSafeExternalUrl, sanitizeProjectId, isPathInside };',
+    { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } }
+  ).outputText;
+  const mod = { exports: {} };
+  new Function('module', 'path', js)(mod, path);
+  const { isSafeExternalUrl, sanitizeProjectId, isPathInside } = mod.exports;
+  for (const url of [
+    'https://github.com/lsszz2100/kshorts-studio', 'http://example.com',
+    'http://localhost:5173/x', 'https://evil.com/?next=http://localhost:5173',
+  ]) {
+    assert(isSafeExternalUrl(url) === true, `외부 URL 허용 ${url}`);
+  }
+  for (const url of [
+    'javascript:alert(1)', 'file:///C:/a.exe', 'data:text/html,x', 'https://user:pass@example.com',
+    'https://user@example.com', 'https://:pass@example.com', '', 'not a url', 'https://', 'http:// localhost',
+  ]) {
+    assert(isSafeExternalUrl(url) === false, `외부 URL 거부 ${JSON.stringify(url)}`);
+  }
+  assert(sanitizeProjectId('../../evil') === 'evil', '상위 경로 제거');
+  assert(sanitizeProjectId('..\\evil') === 'evil', '역슬래시 제거');
+  assert(sanitizeProjectId('abc_123-x') === 'abc_123-x', '허용 문자 유지');
+  assert(sanitizeProjectId('') === '', '빈 ID 유지');
+  assert(sanitizeProjectId(undefined) === '', '문자열이 아닌 ID 제거');
+
+  const base = path.resolve('output');
+  assert(isPathInside(base, path.join(base, 'multi_platform_x')) === true, '하위 폴더 허용');
+  assert(isPathInside(base, base + '_evil') === false, '접두사가 같은 다른 폴더 거부');
+  assert(isPathInside(base, path.join(base, '..', 'x')) === false, '상위 경로 이탈 거부');
+  assert(isPathInside(base, base) === false, '기준 폴더 자체 거부');
+
+  function handler(name) {
+    const index = mainTsSource.indexOf(`ipcMain.handle('${name}'`);
+    return index < 0 ? '' : mainTsSource.slice(index, mainTsSource.indexOf('\n});', index));
+  }
+  const bundle = handler('export-multi-platform-bundle');
+  assert(/!fs\.existsSync\(videoPath\)\)\s*\{\s*return \{ success: false, error: '내보낼 영상 파일을 찾을 수 없습니다\.'/.test(bundle),
+    '영상 파일이 없으면 내보내기 즉시 실패');
+  const external = handler('open-external-url');
+  assert(external.includes('parseSafeExternalUrl(url)') && !external.includes("startsWith('http://')"), 'URL 접두사 검사 제거');
+  for (const name of ['show-in-folder', 'open-video-file']) {
+    assert(/const err = await shell\.openPath\([^)]+\);\s*return !err;/.test(handler(name)), `${name} 오류 문자열 확인`);
+  }
+}
+
 function finish() {
   console.log('\n========================================');
   console.log(`📊 최종 결과: PASS ${passCount}건 / FAIL ${failCount}건`);
