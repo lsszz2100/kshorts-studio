@@ -3191,7 +3191,15 @@ function createWindow() {
 
   mainWindow.webContents.on('will-navigate', (event, url) => {
     const currentUrl = mainWindow?.webContents.getURL() || '';
-    if (url !== currentUrl && (url.startsWith('http:') || url.startsWith('https:')) && !url.includes('localhost:') && !url.includes('127.0.0.1:')) {
+    if (url === currentUrl || !/^https?:\/\//i.test(url)) return;
+    let target: URL;
+    try {
+      target = new URL(url);
+    } catch {
+      event.preventDefault();
+      return;
+    }
+    if (target.hostname !== 'localhost' && target.hostname !== '127.0.0.1') {
       event.preventDefault();
       shell.openExternal(url);
     }
