@@ -6,7 +6,7 @@
 
 Windows desktop app · Electron + React + TypeScript · FFmpeg / libass
 
-![version](https://img.shields.io/badge/version-1.4.16-2563eb)
+![version](https://img.shields.io/badge/version-1.4.18-2563eb)
 ![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0ea5e9)
 ![electron](https://img.shields.io/badge/Electron-React%20%2B%20Vite-8b5cf6)
 ![license](https://img.shields.io/badge/license-MIT-22c55e)
@@ -28,6 +28,7 @@ Windows desktop app · Electron + React + TypeScript · FFmpeg / libass
 - [Features](#-features)
 - [Pipeline](#-pipeline)
 - [Recorded audio packs](#-recorded-audio-packs)
+- [Install](#install)
 - [Development](#-development)
 - [Building the installer](#-building-the-installer)
 - [License keys and admin edition](#-license-keys-and-admin-edition)
@@ -149,6 +150,12 @@ These are our own products and each pack ships a license file. The free track is
 
 ---
 
+## Install
+
+Download the Windows installer from the [latest release](https://github.com/lsszz2100/kshorts-releases/releases/latest) and run it.
+
+---
+
 ## 🛠 Development
 
 **Requirements:** Node.js 20+, Windows 10/11 64-bit. Video rendering uses the bundled `ffmpeg-static`, so no separate FFmpeg install is needed.
@@ -162,7 +169,7 @@ npm start       # run
 | Command | Description |
 |---|---|
 | `npm run dev` | Run with the dev server (live UI reload) |
-| `node scripts/test-features-runtime.js` | Feature tests (377 checks) |
+| `node scripts/test-features-runtime.js` | Feature tests (404 checks) |
 | `npx tsc --noEmit` | Type check |
 
 > 💡 Edge-TTS is installed into the user folder on first use. If the PC has no Python, an embedded Python is installed as well.
@@ -234,6 +241,6 @@ kshorts-app/
 ## ⭐ If this saves you a render
 
 - **Star the repository.** Stars are how other creators find it in GitHub search, and they are the first thing a new visitor checks.
-- **Open an issue** when a render fails or a preset misses. The feature suite (`node scripts/test-features-runtime.js`, 377 checks) runs in seconds, so a fix can be verified the same day.
+- **Open an issue** when a render fails or a preset misses. The feature suite (`node scripts/test-features-runtime.js`, 404 checks) runs in seconds, so a fix can be verified the same day.
 
 [![GitHub stars](https://img.shields.io/github/stars/lsszz2100/kshorts-studio?style=social)](https://github.com/lsszz2100/kshorts-studio) [![GitHub forks](https://img.shields.io/github/forks/lsszz2100/kshorts-studio?style=social)](https://github.com/lsszz2100/kshorts-studio/forks)

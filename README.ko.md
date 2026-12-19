@@ -6,7 +6,7 @@
 
 Windows 데스크톱 프로그램 · Electron + React + TypeScript · FFmpeg / libass
 
-![version](https://img.shields.io/badge/version-1.4.16-2563eb)
+![version](https://img.shields.io/badge/version-1.4.18-2563eb)
 ![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0ea5e9)
 ![electron](https://img.shields.io/badge/Electron-React%20%2B%20Vite-8b5cf6)
 ![license](https://img.shields.io/badge/license-MIT-22c55e)
@@ -26,6 +26,7 @@ Windows 데스크톱 프로그램 · Electron + React + TypeScript · FFmpeg / l
 - [주요 기능](#-주요-기능)
 - [제작 흐름](#-제작-흐름)
 - [음원 팩](#-음원-팩)
+- [설치](#설치)
 - [개발 실행](#-개발-실행)
 - [설치 프로그램 빌드](#-설치-프로그램-빌드)
 - [라이선스 키와 관리자 판](#-라이선스-키와-관리자-판)
@@ -147,6 +148,12 @@ flowchart LR
 
 ---
 
+## 설치
+
+[최신 릴리스](https://github.com/lsszz2100/kshorts-releases/releases/latest)에서 Windows 설치 파일을 내려받아 실행하세요.
+
+---
+
 ## 🛠 개발 실행
 
 **필요한 것:** Node.js 20 이상, Windows 10/11 64비트. 영상 합성은 `ffmpeg-static`이 들어 있어 따로 설치하지 않아도 됩니다.
@@ -160,7 +167,7 @@ npm start       # 실행
 | 명령 | 설명 |
 |---|---|
 | `npm run dev` | 개발 서버로 실행 (화면 수정 즉시 반영) |
-| `node scripts/test-features-runtime.js` | 기능 시험 (377개 항목) |
+| `node scripts/test-features-runtime.js` | 기능 시험 (404개 항목) |
 | `npx tsc --noEmit` | 타입 검사 |
 
 > 💡 Edge-TTS는 처음 쓸 때 사용자 폴더에 자동 설치됩니다. PC에 Python이 없으면 임베디드 Python도 함께 설치합니다.
@@ -232,6 +239,6 @@ kshorts-app/
 ## ⭐ 도움이 되셨다면
 
 - **Star**를 눌러 주세요. GitHub 검색에서 다른 크리에이터가 이 저장소를 찾는 데 가장 큰 힘입니다.
-- 렌더가 실패하거나 프리셋이 어긋나면 **이슈**로 남겨 주세요. 기능 시험(`node scripts/test-features-runtime.js`, 377개)이 몇 초면 돌아 같은 날에 확인해 고칠 수 있습니다.
+- 렌더가 실패하거나 프리셋이 어긋나면 **이슈**로 남겨 주세요. 기능 시험(`node scripts/test-features-runtime.js`, 404개)이 몇 초면 돌아 같은 날에 확인해 고칠 수 있습니다.
 
 [![GitHub stars](https://img.shields.io/github/stars/lsszz2100/kshorts-studio?style=social)](https://github.com/lsszz2100/kshorts-studio) [![GitHub forks](https://img.shields.io/github/forks/lsszz2100/kshorts-studio?style=social)](https://github.com/lsszz2100/kshorts-studio/forks)
