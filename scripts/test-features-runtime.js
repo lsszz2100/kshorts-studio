@@ -1354,6 +1354,53 @@ console.log('\n--- [테스트 38] 외부 URL, 프로젝트 ID, 내보내기 경�
   }
 }
 
+console.log('\n--- [테스트 39] 보관함 프로젝트 검색·상태 필터·정렬 ---');
+{
+  const ts = require('typescript');
+  const file = path.join(__dirname, '..', 'src', 'utils', 'projectList.ts');
+  assert(fs.existsSync(file), '프로젝트 목록 모듈 존재');
+  if (fs.existsSync(file)) {
+    const js = ts.transpileModule(fs.readFileSync(file, 'utf8'), {
+      compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
+    }).outputText;
+    const api = {};
+    new Function('exports', js)(api);
+    const { filterSortProjects, formatProjectDate } = api;
+    const rows = [
+      { id: 'a', title: '쇼츠 10', prompt: 'Blue', status: 'done', createdAt: '2024-01-01', durationSeconds: 20 },
+      { id: 'b', title: '쇼츠 2', script: 'Ocean [.*', createdAt: '2025-01-01', durationSeconds: 20 },
+      { id: 'c', title: '쇼츠 2', prompt: 'Sky', status: 'draft', createdAt: '2025-01-01', durationSeconds: 40 },
+    ];
+    const ids = options => filterSortProjects(rows, options).map(row => row.id).join('');
+    assert(ids({ query: '  쇼츠 10 ' }) === 'a', '제목 검색과 공백 제거');
+    assert(ids({ query: 'OCEAN' }) === 'b', '대본 대소문자 무시');
+    assert(ids({ query: 'blue' }) === 'a', '프롬프트 대소문자 무시');
+    assert(ids({ query: '쇼츠   sky' }) === 'c' && !ids({ query: 'Sky Ocean' }), '필드 간 AND 검색');
+    assert(ids({ query: '[.*' }) === 'b', '특수문자 그대로 검색');
+    assert(ids({ query: 'Blue'.padEnd(200) + 'missing' }) === 'a', '검색어 200자 제한');
+    assert(ids({ status: 'done' }) === 'a', '완료만 표시');
+    assert(ids({ status: 'progress' }) === 'bc', '상태 누락 포함 진행중 표시');
+    assert(ids({ status: 'all' }) === 'bca', '전체 기본 최신순');
+    assert(ids({ sort: 'newest' }) === 'bca', '최신순 동률 유지');
+    assert(ids({ sort: 'oldest' }) === 'abc', '오래된순 동률 유지');
+    assert(ids({ sort: 'title' }) === 'bca', '제목 숫자순 동률 유지');
+    assert(ids({ sort: 'duration' }) === 'cab', '길이순 동률 유지');
+    assert(filterSortProjects(rows) !== rows && rows.map(row => row.id).join('') === 'abc', '새 배열 반환과 원본 순서 유지');
+    const bad = { createdAt: 'bad', durationSeconds: '999' };
+    const missing = {};
+    for (const sort of ['newest', 'duration']) {
+      const result = filterSortProjects([bad, missing, rows[0]], { sort });
+      assert(result[0] === rows[0] && result[1] === bad && result[2] === missing, sort + ' 오류와 누락은 0');
+    }
+    assert(filterSortProjects(null).length === 0, '비배열 처리');
+    assert(formatProjectDate('bad') === '-' && formatProjectDate() === '-', '카드 날짜 오류 표시');
+  }
+  const page = fs.readFileSync(path.join(__dirname, '..', 'src', 'components', 'ProjectManagementPage.tsx'), 'utf8');
+  assert(page.includes('aria-label="프로젝트 검색"') && page.includes('maxLength={200}'), '검색 입력 제한');
+  assert(page.includes('aria-pressed={status === key}') && page.includes('<select') && page.includes('필터 초기화'), '상태 버튼과 정렬 및 초기화');
+  assert(page.includes('filterSortProjects(projects') && page.includes('shown.map(') && page.includes('formatProjectDate(p.createdAt)'), '목록과 날짜 헬퍼 연결');
+}
+
 function finish() {
   console.log('\n========================================');
   console.log(`📊 최종 결과: PASS ${passCount}건 / FAIL ${failCount}건`);

@@ -1,7 +1,10 @@
-import React, { useState } from 'react';
-import { FolderOpen, Play, Folder, Trash2, Calendar, Video } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { FolderOpen, Play, Folder, Trash2, Calendar, Search, Video } from 'lucide-react';
 import type { ShortsProject } from '../types';
 import { PORTAL_KO } from '../constants/portal';
+import { filterSortProjects, formatProjectDate, type ProjectSortKey, type ProjectStatusFilter } from '../utils/projectList';
+
+const statuses = [['all', '전체'], ['done', '완료'], ['progress', '진행중']] as const;
 
 interface ProjectManagementPageProps {
   projects: ShortsProject[];
@@ -20,6 +23,11 @@ export const ProjectManagementPage: React.FC<ProjectManagementPageProps> = ({
   onOpenVideoFile,
   onNavigateToCreate,
 }) => {
+  const [query, setQuery] = useState('');
+  const [status, setStatus] = useState<ProjectStatusFilter>('all');
+  const [sort, setSort] = useState<ProjectSortKey>('newest');
+  const shown = useMemo(() => filterSortProjects(projects, { query, status, sort }), [projects, query, status, sort]);
+
   const [exportingId, setExportingId] = useState<string | null>(null);
   const [exportedId, setExportedId] = useState<string | null>(null);
 
@@ -74,6 +82,48 @@ export const ProjectManagementPage: React.FC<ProjectManagementPageProps> = ({
         </button>
       </div>
 
+      {projects.length > 0 && (
+        <div className="flex flex-wrap items-center gap-3 text-xs text-slate-700">
+          <label className="relative flex-1 min-w-44">
+            <Search aria-hidden="true" className="absolute left-3 top-3 w-4 h-4 text-slate-400" />
+            <input
+              type="search"
+              aria-label="프로젝트 검색"
+              placeholder="제목·대본 검색"
+              maxLength={200}
+              value={query}
+              onChange={event => setQuery(event.target.value)}
+              className="w-full h-10 pl-9 pr-3 border border-slate-200 rounded-xl focus:border-blue-500"
+            />
+          </label>
+          <div role="group" aria-label="프로젝트 상태" className="flex rounded-xl bg-slate-100 p-1">
+            {statuses.map(([key, label]) => (
+              <button
+                key={key}
+                type="button"
+                aria-pressed={status === key}
+                onClick={() => setStatus(key)}
+                className={`px-3 py-2 rounded-lg font-bold ${status === key ? 'bg-blue-600 text-white' : 'hover:bg-slate-200'}`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <select
+            aria-label="프로젝트 정렬"
+            value={sort}
+            onChange={event => setSort(event.target.value as ProjectSortKey)}
+            className="h-10 px-3 rounded-xl border border-slate-200 bg-white"
+          >
+            <option value="newest">최신순</option>
+            <option value="oldest">오래된순</option>
+            <option value="title">제목순</option>
+            <option value="duration">길이순</option>
+          </select>
+          <span role="status">표시 {shown.length}개 / 전체 {projects.length}개</span>
+        </div>
+      )}
+
       {/* Projects List */}
       {projects.length === 0 ? (
         <div className="bg-white border border-slate-200/90 rounded-2xl p-16 text-center space-y-3 shadow-sm">
@@ -89,16 +139,25 @@ export const ProjectManagementPage: React.FC<ProjectManagementPageProps> = ({
             지금 쇼츠 제작하기
           </button>
         </div>
+      ) : shown.length === 0 ? (
+        <div className="rounded-2xl bg-white border border-slate-200 p-10 text-center space-y-3">
+          <h3 className="text-sm font-bold text-slate-800">조건에 맞는 프로젝트가 없습니다</h3>
+          <button
+            type="button"
+            onClick={() => {
+              setQuery('');
+              setStatus('all');
+              setSort('newest');
+            }}
+            className="rounded-xl px-4 py-2 text-xs font-bold bg-blue-50 text-blue-600 hover:bg-blue-100"
+          >
+            필터 초기화
+          </button>
+        </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {projects.map((p) => {
-            const dateStr = new Date(p.createdAt).toLocaleString('ko-KR', {
-              year: 'numeric',
-              month: 'short',
-              day: 'numeric',
-              hour: '2-digit',
-              minute: '2-digit',
-            });
+          {shown.map((p) => {
+            const dateStr = formatProjectDate(p.createdAt);
 
             return (
               <div
