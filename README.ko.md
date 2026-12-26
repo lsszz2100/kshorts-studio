@@ -10,6 +10,7 @@ Windows 데스크톱 프로그램 · Electron + React + TypeScript · FFmpeg / l
 ![platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0ea5e9)
 ![electron](https://img.shields.io/badge/Electron-React%20%2B%20Vite-8b5cf6)
 ![license](https://img.shields.io/badge/license-MIT-22c55e)
+[![CI](https://github.com/lsszz2100/kshorts-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/lsszz2100/kshorts-studio/actions/workflows/ci.yml)
 
 [English](README.md) · **한국어** · [中文](README.zh.md) · [日本語](README.ja.md)
 
