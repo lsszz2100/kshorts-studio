@@ -1,10 +1,33 @@
 import React, { useMemo, useState } from 'react';
-import { FolderOpen, Play, Folder, Trash2, Calendar, Search, Video } from 'lucide-react';
+import { FolderOpen, Play, Folder, Trash2, Calendar, Search, Video, Download } from 'lucide-react';
 import type { ShortsProject } from '../types';
 import { PORTAL_KO } from '../constants/portal';
-import { filterSortProjects, formatProjectDate, type ProjectSortKey, type ProjectStatusFilter } from '../utils/projectList';
+import {
+  filterSortProjects,
+  formatProjectDate,
+  formatTotalDuration,
+  libraryCsvFilename,
+  summarizeProjects,
+  toLibraryCsv,
+  type ProjectDurationFilter,
+  type ProjectSortKey,
+  type ProjectStatusFilter,
+} from '../utils/projectList';
 
-const statuses = [['all', '전체'], ['done', '완료'], ['progress', '진행중']] as const;
+const statuses: Array<[ProjectStatusFilter, string]> = [
+  ['all', '전체'],
+  ['done', '완료'],
+  ['progress', '진행중'],
+  ['scheduled', '예약'],
+  ['published', '발행'],
+];
+
+const durationFilters: Array<[ProjectDurationFilter, string]> = [
+  ['all', '전체 길이'],
+  ['short', '30초 미만'],
+  ['medium', '30~60초'],
+  ['long', '60초 이상'],
+];
 
 interface ProjectManagementPageProps {
   projects: ShortsProject[];
@@ -25,8 +48,37 @@ export const ProjectManagementPage: React.FC<ProjectManagementPageProps> = ({
 }) => {
   const [query, setQuery] = useState('');
   const [status, setStatus] = useState<ProjectStatusFilter>('all');
+  const [durationFilter, setDurationFilter] = useState<ProjectDurationFilter>('all');
   const [sort, setSort] = useState<ProjectSortKey>('newest');
-  const shown = useMemo(() => filterSortProjects(projects, { query, status, sort }), [projects, query, status, sort]);
+  const summary = useMemo(() => summarizeProjects(projects), [projects]);
+  const shown = useMemo(
+    () => filterSortProjects(projects, { query, status, duration: durationFilter, sort }),
+    [projects, query, status, durationFilter, sort],
+  );
+
+  const countFor = (key: ProjectStatusFilter): number => {
+    if (key === 'done') return summary.done;
+    if (key === 'progress') return summary.progress;
+    if (key === 'scheduled') return summary.scheduled;
+    if (key === 'published') return summary.published;
+    return summary.total;
+  };
+
+  const handleExportCsv = () => {
+    try {
+      const blob = new Blob([toLibraryCsv(shown)], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = libraryCsvFilename();
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (e) {
+      console.error(e);
+    }
+  };
 
   const [exportingId, setExportingId] = useState<string | null>(null);
   const [exportedId, setExportedId] = useState<string | null>(null);
@@ -105,10 +157,20 @@ export const ProjectManagementPage: React.FC<ProjectManagementPageProps> = ({
                 onClick={() => setStatus(key)}
                 className={`px-3 py-2 rounded-lg font-bold ${status === key ? 'bg-blue-600 text-white' : 'hover:bg-slate-200'}`}
               >
-                {label}
+                {label} {countFor(key)}
               </button>
             ))}
           </div>
+          <select
+            aria-label="영상 길이"
+            value={durationFilter}
+            onChange={event => setDurationFilter(event.target.value as ProjectDurationFilter)}
+            className="h-10 px-3 rounded-xl border border-slate-200 bg-white"
+          >
+            {durationFilters.map(([key, label]) => (
+              <option key={key} value={key}>{label}</option>
+            ))}
+          </select>
           <select
             aria-label="프로젝트 정렬"
             value={sort}
@@ -120,7 +182,16 @@ export const ProjectManagementPage: React.FC<ProjectManagementPageProps> = ({
             <option value="title">제목순</option>
             <option value="duration">길이순</option>
           </select>
-          <span role="status">표시 {shown.length}개 / 전체 {projects.length}개</span>
+          <button
+            type="button"
+            onClick={handleExportCsv}
+            disabled={shown.length === 0}
+            className="flex items-center gap-1.5 h-10 px-3 rounded-xl border border-slate-200 bg-white hover:border-blue-400 hover:text-blue-600 font-bold disabled:opacity-40"
+          >
+            <Download className="w-4 h-4" aria-hidden="true" />
+            <span>CSV 내보내기</span>
+          </button>
+          <span role="status">표시 {shown.length}개 / 전체 {projects.length}개 · 총 {formatTotalDuration(summary.totalSeconds)}</span>
         </div>
       )}
 
@@ -147,6 +218,7 @@ export const ProjectManagementPage: React.FC<ProjectManagementPageProps> = ({
             onClick={() => {
               setQuery('');
               setStatus('all');
+              setDurationFilter('all');
               setSort('newest');
             }}
             className="rounded-xl px-4 py-2 text-xs font-bold bg-blue-50 text-blue-600 hover:bg-blue-100"
@@ -169,15 +241,22 @@ export const ProjectManagementPage: React.FC<ProjectManagementPageProps> = ({
                     <h3 className="font-extrabold text-sm text-slate-900 line-clamp-1 flex-1">
                       {p.title}
                     </h3>
-                    <span
-                      className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full shrink-0 ${
-                        p.status === 'done'
-                          ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                          : 'bg-amber-50 text-amber-700 border border-amber-200'
-                      }`}
-                    >
-                      {p.status === 'done' ? '완료' : '진행중'}
-                    </span>
+                    <div className="flex items-center gap-1 shrink-0">
+                      {p.publishedAt ? (
+                        <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">발행됨</span>
+                      ) : p.isScheduled ? (
+                        <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-violet-50 text-violet-700 border border-violet-200">예약</span>
+                      ) : null}
+                      <span
+                        className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full shrink-0 ${
+                          p.status === 'done'
+                            ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                            : 'bg-amber-50 text-amber-700 border border-amber-200'
+                        }`}
+                      >
+                        {p.status === 'done' ? '완료' : '진행중'}
+                      </span>
+                    </div>
                   </div>
 
                   <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed font-medium">

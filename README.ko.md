@@ -110,7 +110,7 @@ API 키는 모두 선택입니다. 키가 없으면 내장 규칙 대본과 무�
 | 🖼 **장면 이미지 · 영상** | 무료 이미지 생성(FLUX), Gemini Imagen, DALL·E 3, Fal, Stability, Pexels/Pixabay 스톡 사진·영상 중에서 고릅니다. 한국어 대본은 영문 시각 키워드로 바꿔 넘깁니다. |
 | 💬 **자막 · 제목** | libass(ASS) 자막 스타일, 단어 단위 노래방 자막, 키워드 강조, 팝업 애니메이션, 상단 제목 띠, 3초 후킹 문구를 지원합니다. |
 | 🎵 **배경음악 · 효과음** | 직접 합성한 로열티 프리 음원(`scripts/generate-bgm.js`, `scripts/generate-sfx.js`)을 씁니다. 음성이 나오는 구간에서는 배경음악 볼륨이 자동으로 줄어듭니다(사이드체인 덕킹). |
-| 🔎 **프로젝트 보관함** | 제목·대본·프롬프트를 검색하고 완료·진행중 상태로 필터링합니다. 최신순·오래된순·제목순·길이순으로 정렬할 수 있습니다. |
+| 🔎 **프로젝트 보관함** | 제목·대본·프롬프트를 검색하고 완료·진행중·예약·발행 상태와 영상 길이(30초 미만·30~60초·60초 이상)로 걸러 봅니다. 최신순·오래된순·제목순·길이순 정렬, 현재 목록의 개수와 총 길이 요약, 보이는 목록의 CSV 내보내기(엑셀용 UTF-8)를 지원합니다. |
 | ✂️ **롱폼 → 쇼츠** | 긴 영상에서 구간을 골라 9:16 클립으로 자릅니다. 원본 음성 유지·제거, BGM 믹싱을 지원합니다. |
 | 📦 **대량 생성** | 엑셀이나 목록으로 여러 주제를 한 번에 만듭니다. 동시 렌더링 수를 고를 수 있습니다. |
 | 🗓 **예약 · 자동 발행** | 시각·주기 예약, YouTube 자동 업로드와 첫 댓글, 발행 캘린더, 텔레그램 완료 알림을 지원합니다. |
@@ -168,7 +168,7 @@ npm start       # 실행
 | 명령 | 설명 |
 |---|---|
 | `npm run dev` | 개발 서버로 실행 (화면 수정 즉시 반영) |
-| `node scripts/test-features-runtime.js` | 기능 시험 (426개 항목) |
+| `node scripts/test-features-runtime.js` | 기능 시험 (462개 항목) |
 | `npx tsc --noEmit` | 타입 검사 |
 
 > 💡 Edge-TTS는 처음 쓸 때 사용자 폴더에 자동 설치됩니다. PC에 Python이 없으면 임베디드 Python도 함께 설치합니다.
@@ -240,6 +240,6 @@ kshorts-app/
 ## ⭐ 도움이 되셨다면
 
 - **Star**를 눌러 주세요. GitHub 검색에서 다른 크리에이터가 이 저장소를 찾는 데 가장 큰 힘입니다.
-- 렌더가 실패하거나 프리셋이 어긋나면 **이슈**로 남겨 주세요. 기능 시험(`node scripts/test-features-runtime.js`, 426개)이 몇 초면 돌아 같은 날에 확인해 고칠 수 있습니다.
+- 렌더가 실패하거나 프리셋이 어긋나면 **이슈**로 남겨 주세요. 기능 시험(`node scripts/test-features-runtime.js`, 462개)이 몇 초면 돌아 같은 날에 확인해 고칠 수 있습니다.
 
 [![GitHub stars](https://img.shields.io/github/stars/lsszz2100/kshorts-studio?style=social)](https://github.com/lsszz2100/kshorts-studio) [![GitHub forks](https://img.shields.io/github/forks/lsszz2100/kshorts-studio?style=social)](https://github.com/lsszz2100/kshorts-studio/forks)

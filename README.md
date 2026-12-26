@@ -112,7 +112,7 @@ All API keys are optional. Without keys the app uses a built-in rule-based scrip
 | 🖼 **Scene images and video** | Free image generation (FLUX), Gemini Imagen, DALL·E 3, Fal, Stability, or Pexels/Pixabay stock photos and clips. Korean script lines are turned into English visual keywords first. |
 | 💬 **Subtitles and titles** | libass (ASS) styles, word-level karaoke subtitles, keyword highlighting, pop-up animation, top title bar, 3-second hook intro. |
 | 🎵 **Music and SFX** | Royalty-free tracks synthesized by the project (`scripts/generate-bgm.js`, `scripts/generate-sfx.js`). Music is ducked automatically under speech (sidechain compression). |
-| 🔎 **Project library** | Search titles, scripts and prompts, filter by completion status, and sort by creation date, title or duration. |
+| 🔎 **Project library** | Search titles, scripts and prompts; filter by status (done, in progress, scheduled, published) and by duration (under 30 s, 30–60 s, 60 s+); sort by creation date, title or duration; see the count and total runtime for the current filter; export the visible list to CSV (Excel-ready, UTF-8). |
 | ✂️ **Long-form → shorts** | Cut segments of a long video into 9:16 clips, keeping or removing the original audio and mixing BGM. |
 | 📦 **Batch creation** | Create many topics at once from a spreadsheet or list, with a selectable number of parallel renders. |
 | 🗓 **Scheduling and auto-publish** | Time/interval scheduling, YouTube auto-upload and first comment, publishing calendar, Telegram notifications. |
@@ -170,7 +170,7 @@ npm start       # run
 | Command | Description |
 |---|---|
 | `npm run dev` | Run with the dev server (live UI reload) |
-| `node scripts/test-features-runtime.js` | Feature tests (426 checks) |
+| `node scripts/test-features-runtime.js` | Feature tests (462 checks) |
 | `npx tsc --noEmit` | Type check |
 
 > 💡 Edge-TTS is installed into the user folder on first use. If the PC has no Python, an embedded Python is installed as well.
@@ -242,6 +242,6 @@ kshorts-app/
 ## ⭐ If this saves you a render
 
 - **Star the repository.** Stars are how other creators find it in GitHub search, and they are the first thing a new visitor checks.
-- **Open an issue** when a render fails or a preset misses. The feature suite (`node scripts/test-features-runtime.js`, 426 checks) runs in seconds, so a fix can be verified the same day.
+- **Open an issue** when a render fails or a preset misses. The feature suite (`node scripts/test-features-runtime.js`, 462 checks) runs in seconds, so a fix can be verified the same day.
 
 [![GitHub stars](https://img.shields.io/github/stars/lsszz2100/kshorts-studio?style=social)](https://github.com/lsszz2100/kshorts-studio) [![GitHub forks](https://img.shields.io/github/forks/lsszz2100/kshorts-studio?style=social)](https://github.com/lsszz2100/kshorts-studio/forks)

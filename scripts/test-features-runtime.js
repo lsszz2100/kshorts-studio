@@ -1401,6 +1401,70 @@ console.log('\n--- [테스트 39] 보관함 프로젝트 검색·상태 필터·
   assert(page.includes('filterSortProjects(projects') && page.includes('shown.map(') && page.includes('formatProjectDate(p.createdAt)'), '목록과 날짜 헬퍼 연결');
 }
 
+console.log('\n--- [테스트 40] 보관함 예약·발행 상태 필터, 길이 필터, 요약, CSV 내보내기 ---');
+{
+  const ts = require('typescript');
+  const file = path.join(__dirname, '..', 'src', 'utils', 'projectList.ts');
+  const js = ts.transpileModule(fs.readFileSync(file, 'utf8'), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
+  }).outputText;
+  const api = {};
+  new Function('exports', js)(api);
+  const { filterSortProjects, summarizeProjects, formatTotalDuration, toLibraryCsv, libraryCsvFilename } = api;
+  const rows = [
+    { id: 'a', title: '첫 번째', status: 'done', createdAt: '2024-01-01', durationSeconds: 20, publishedAt: '2024-01-02T00:00:00Z', videoPath: 'C:\\out\\a.mp4', script: '첫 대본' },
+    { id: 'b', title: '두 번째', status: 'done', createdAt: '2025-01-01', durationSeconds: 45, isScheduled: true, scheduledPublishAt: '2025-02-01T09:00:00+09:00' },
+    { id: 'c', title: '세 번째', status: 'draft', createdAt: '2025-01-02', durationSeconds: 90 },
+    { id: 'd', title: '네 번째', status: 'done', createdAt: '2025-01-03' },
+  ];
+  const ids = options => filterSortProjects(rows, options).map(row => row.id).join('');
+  assert(ids({ status: 'scheduled' }) === 'b', '예약 상태 필터');
+  assert(ids({ status: 'published' }) === 'a', '발행 상태 필터');
+  assert(ids({ status: 'done', sort: 'oldest' }) === 'abd', '완료 상태 필터 유지');
+  assert(ids({ status: 'progress' }) === 'c', '진행중 상태 필터 유지');
+  assert(ids({ duration: 'short' }) === 'a', '30초 미만 길이 필터');
+  assert(ids({ duration: 'medium', sort: 'oldest' }) === 'bd', '30~60초 길이 필터(길이 누락은 30초로 계산)');
+  assert(ids({ duration: 'long' }) === 'c', '60초 이상 길이 필터');
+  assert(ids({ status: 'done', duration: 'long' }) === '', '상태·길이 필터 조합');
+  assert(ids({ status: 'all', duration: 'all', sort: 'newest' }) === 'dcba', '전체 필터 기본 최신순');
+  assert(ids({ status: 'scheduled', query: '두' }) === 'b' && ids({ status: 'scheduled', query: '첫' }) === '', '검색어와 상태 필터 조합');
+
+  const summary = summarizeProjects(rows);
+  assert(summary.total === 4 && summary.done === 3 && summary.progress === 1, '요약 전체·완료·진행중');
+  assert(summary.scheduled === 1 && summary.published === 1, '요약 예약·발행');
+  assert(summary.totalSeconds === 185, '요약 총 길이(길이 누락은 30초)');
+  const emptySummary = summarizeProjects(null);
+  assert(emptySummary.total === 0 && emptySummary.totalSeconds === 0, '비배열 요약');
+  assert(summarizeProjects([null, rows[0]]).total === 1, '잘못된 항목 건너뛰기');
+  assert(formatTotalDuration(185) === '3분 5초' && formatTotalDuration(60) === '1분', '분·초 표기');
+  assert(formatTotalDuration(3600) === '1시간 0분' && formatTotalDuration(0) === '0초', '시간·0초 표기');
+  assert(formatTotalDuration(-5) === '0초' && formatTotalDuration(undefined) === '0초', '음수·누락 표기');
+
+  const csv = toLibraryCsv(rows);
+  assert(csv.charCodeAt(0) === 0xFEFF, 'CSV UTF-8 BOM');
+  const lines = csv.slice(1).split('\r\n');
+  assert(lines[0] === '제목,상태,길이(초),예약,예약 시각,발행 시각,생성일,영상 경로,대본', 'CSV 머리글');
+  assert(lines[1] === '첫 번째,완료,20,발행됨,,2024-01-02T00:00:00Z,2024-01-01,C:\\out\\a.mp4,첫 대본', 'CSV 발행 프로젝트 행');
+  assert(lines[2] === '두 번째,완료,45,예약됨,2025-02-01T09:00:00+09:00,,2025-01-01,,', 'CSV 예약 프로젝트 행');
+  assert(lines[3] === '세 번째,진행중,90,,,,2025-01-02,,', 'CSV 진행중 프로젝트 행');
+  assert(lines[4] === '네 번째,완료,30,,,,2025-01-03,,', 'CSV 길이 누락은 30초');
+  assert(lines.length === 6 && lines[5] === '', 'CSV 끝 줄바꿈');
+  const risky = toLibraryCsv([{ title: '=HYPERLINK("x")', status: 'done', script: '줄1\n"따옴표", 쉼표' }]);
+  assert(risky.includes(`'=HYPERLINK(""x"")`), 'CSV 수식 주입 방지와 따옴표 이스케이프');
+  assert(risky.includes('"줄1\n""따옴표"", 쉼표"'), 'CSV 줄바꿈·쉼표 셀 인용');
+  assert(toLibraryCsv(null) === '\uFEFF' + lines[0] + '\r\n', 'CSV 비배열은 머리글만');
+  assert(libraryCsvFilename(new Date(2026, 11, 26)) === 'kshorts-library-20261226.csv', 'CSV 파일 이름');
+  assert(libraryCsvFilename(new Date(2026, 0, 5)) === 'kshorts-library-20260105.csv', 'CSV 파일 이름 월·일 두 자리');
+
+  const page = fs.readFileSync(path.join(__dirname, '..', 'src', 'components', 'ProjectManagementPage.tsx'), 'utf8');
+  assert(page.includes('aria-label="영상 길이"') && page.includes('30초 미만') && page.includes('60초 이상'), '길이 필터 UI');
+  assert(page.includes("['scheduled', '예약']") && page.includes("['published', '발행']"), '예약·발행 상태 버튼');
+  assert(page.includes('CSV 내보내기') && page.includes('toLibraryCsv(shown)') && page.includes('libraryCsvFilename()'), 'CSV 내보내기 버튼 연결');
+  assert(page.includes('summarizeProjects(projects)') && page.includes('formatTotalDuration(summary.totalSeconds)'), '요약 합계 연결');
+  assert(page.includes('p.publishedAt ?') && page.includes('p.isScheduled ?'), '카드 발행·예약 배지');
+  assert(page.includes('setDurationFilter(\'all\')'), '필터 초기화에 길이 포함');
+}
+
 function finish() {
   console.log('\n========================================');
   console.log(`📊 최종 결과: PASS ${passCount}건 / FAIL ${failCount}건`);
