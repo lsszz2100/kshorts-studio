@@ -1465,6 +1465,56 @@ console.log('\n--- [테스트 40] 보관함 예약·발행 상태 필터, 길이
   assert(page.includes('setDurationFilter(\'all\')'), '필터 초기화에 길이 포함');
 }
 
+console.log('\n--- [테스트 41] 대본 훅 진단 점수 ---');
+{
+  const ts = require('typescript');
+  const file = path.join(__dirname, '..', 'src', 'utils', 'scriptScore.ts');
+  const js = ts.transpileModule(fs.readFileSync(file, 'utf8'), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
+  }).outputText;
+  const api = {};
+  new Function('exports', js)(api);
+  const { analyzeScript } = api;
+  const passed = (script, id, title) => analyzeScript(script, title).checks.find(c => c.id === id).passed;
+  const body = '오늘 배운 동작을 천천히 따라 해 보세요.'.repeat(8);
+  const strong = analyzeScript('딱 3초면 충분해요?' + body + '나중에 보려면 저장하세요!');
+  assert(strong.score === 100 && strong.grade === 'S', '강한 대본 만점');
+  assert(strong.checks.length === 6 && strong.checks.every(c => c.passed && c.points === c.maxPoints), '여섯 항목 통과');
+  assert(strong.topTip.includes('완벽'), '만점 칭찬');
+  const weak = analyzeScript('긴 이야기입니다'.repeat(8));
+  assert(weak.score === 0 && weak.grade === 'D' && weak.checks.every(c => !c.passed), '약한 대본 전 항목 실패');
+  assert(weak.topTip === weak.checks[0].tip && weak.checks[0].maxPoints === 20, '동점이면 첫 실패 우선');
+  assert(passed('가'.repeat(25) + '!', 'first-hook') && !passed('가'.repeat(26), 'first-hook'), '첫 문장 25자 경계');
+  assert(!passed('가', 'first-hook') && !passed('...！', 'breath'), '유효 문장 없는 입력');
+  for (const n of [119, 120, 350, 351]) {
+    const result = analyzeScript('가 '.repeat(n));
+    assert(result.charCount === n && result.checks.find(c => c.id === 'length').passed === (n === 120 || n === 350), '공백 제외 분량 ' + n);
+  }
+  assert(passed('가'.repeat(40), 'breath') && !passed('시작\n' + '가'.repeat(41), 'breath'), '모든 문장 40자 경계');
+  assert(passed('해볼까', 'curiosity'), '물음표 없는 의문형');
+  assert(passed('시작해요', 'curiosity', '비밀은?'), '제목 질문');
+  assert(passed('정말？다음。', 'curiosity') && !passed('시작。정말？', 'curiosity'), '첫 문장의 전각 물음표만 반영');
+  assert(!passed('저장해요\r마지막', 'cta') && passed('시작\n댓\x00글', 'cta'), '마지막 문장과 제어문자 처리');
+  assert(!passed('시작해요', 'curiosity', 123) && passed('세 가지', 'specific'), '비문자열 제목 무시 및 구체 표현');
+  for (const input of [null, undefined, '', '   ', 123, '\x00']) {
+    const empty = analyzeScript(input, '질문?');
+    assert(empty.score === 0 && empty.grade === 'D' && empty.checks.length === 6 &&
+      empty.checks.every(c => !c.passed) && empty.topTip.includes('입력'), '빈 입력 방어 ' + JSON.stringify(input));
+  }
+  const long = analyzeScript('가'.repeat(20000) + '1'.repeat(5000));
+  assert(long.charCount === 20000 && long.score === 0, '긴 입력은 앞 2만 자만 분석');
+  for (const [script, score, grade] of [['시작해요?', 55, 'C'], ['시작해요?저장', 70, 'B'], ['3초?저장', 85, 'A']]) {
+    const result = analyzeScript(script);
+    assert(result.score === score && result.grade === grade, grade + ' 등급 계산');
+  }
+  assert([strong, weak, long].every(r => Number.isInteger(r.score) && r.score >= 0 && r.score <= 100 &&
+    r.score === r.checks.reduce((sum, c) => sum + c.points, 0)), '정수 점수 범위와 합계');
+  const editor = fs.readFileSync(path.join(__dirname, '..', 'src', 'components', 'ScriptEditor.tsx'), 'utf8');
+  assert(editor.includes('analyzeScript(script, title)') && editor.includes('aria-label="대본 훅 진단"'), '편집기 진단 연결');
+  assert(editor.includes('{charCount > 0 &&') && editor.includes('{diagnosis.score}점') && editor.includes('{diagnosis.grade}'), '빈 대본 숨김 및 점수·등급 표시');
+  assert(editor.includes('diagnosis.checks.map(') && editor.includes('{check.label}') && editor.includes('{diagnosis.topTip}'), '진단 항목 및 조언 표시');
+}
+
 function finish() {
   console.log('\n========================================');
   console.log(`📊 최종 결과: PASS ${passCount}건 / FAIL ${failCount}건`);

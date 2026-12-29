@@ -55,6 +55,7 @@ Windows 桌面应用 · Electron + React + TypeScript · FFmpeg / libass
 | 模块 | 说明 |
 |---|---|
 | 🧠 **AI 脚本** | 使用 Gemini 或 OpenAI 密钥生成钩子脚本与场景拆分；没有密钥时使用内置规则脚本。一句话一个场景，最多 8 个场景。 |
+| 🩺 **脚本开场诊断（Hook Doctor）** | 在本地检查首句、节奏、行动号召等 6 项内容，给出百分制评分和优先改进建议。 |
 | 🗣 **韩语语音（TTS）** | 默认使用 Edge-TTS（免费）；配置 ElevenLabs 密钥后可使用带情感的音色。Edge-TTS 在首次使用时自动安装。 |
 | 🖼 **场景图片 · 视频** | 免费图像生成（FLUX）、Gemini Imagen、DALL·E 3、Fal、Stability，或 Pexels/Pixabay 图库照片与视频。韩语脚本会先转成英文视觉关键词。 |
 | 💬 **字幕 · 标题** | libass（ASS）字幕样式、逐词卡拉 OK 字幕、关键词高亮、弹出动画、顶部标题条、3 秒钩子。 |
@@ -117,7 +118,7 @@ npm start       # 运行
 | 命令 | 说明 |
 |---|---|
 | `npm run dev` | 以开发服务器运行（界面改动实时刷新） |
-| `node scripts/test-features-runtime.js` | 功能测试（462 项） |
+| `node scripts/test-features-runtime.js` | 功能测试（493 项） |
 | `npx tsc --noEmit` | 类型检查 |
 
 > 💡 Edge-TTS 在首次使用时自动安装到用户目录。若电脑没有 Python，还会一并安装内嵌 Python。

@@ -109,6 +109,7 @@ All API keys are optional. Without keys the app uses a built-in rule-based scrip
 | Area | Details |
 |---|---|
 | 🧠 **AI script** | Hook script and scene split with a Gemini or OpenAI key; a built-in rule-based script without keys. One sentence becomes one scene, up to 8 scenes. |
+| 🩺 **Hook Doctor** | Scores your script locally out of 100 using six checks, including the opening line, pacing, and call to action. Suggests what to improve first. |
 | 🗣 **Korean TTS** | Edge-TTS (free) by default, ElevenLabs voices with a key. Edge-TTS installs itself on first use. |
 | 🖼 **Scene images and video** | Free image generation (FLUX), Gemini Imagen, DALL·E 3, Fal, Stability, or Pexels/Pixabay stock photos and clips. Korean script lines are turned into English visual keywords first. |
 | 💬 **Subtitles and titles** | libass (ASS) styles, word-level karaoke subtitles, keyword highlighting, pop-up animation, top title bar, 3-second hook intro. |
@@ -171,7 +172,7 @@ npm start       # run
 | Command | Description |
 |---|---|
 | `npm run dev` | Run with the dev server (live UI reload) |
-| `node scripts/test-features-runtime.js` | Feature tests (462 checks) |
+| `node scripts/test-features-runtime.js` | Feature tests (493 checks) |
 | `npx tsc --noEmit` | Type check |
 
 > 💡 Edge-TTS is installed into the user folder on first use. If the PC has no Python, an embedded Python is installed as well.

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { FileText, Clock, CheckCircle2, Film, Globe, MessageSquare } from 'lucide-react';
+import { analyzeScript } from '../utils/scriptScore';
 import type { ScriptScene } from '../types';
 import { SceneTimelineEditor } from './SceneTimelineEditor';
 import { MultilingualModal } from './MultilingualModal';
@@ -29,6 +30,7 @@ export const ScriptEditor: React.FC<ScriptEditorProps> = ({
   const [isPinnedCommentModalOpen, setIsPinnedCommentModalOpen] = useState(false);
 
   const charCount = script.trim().length;
+  const diagnosis = React.useMemo(() => analyzeScript(script, title), [script, title]);
   // Estimated duration: Korean reading speed is approx. 5.5 characters per second
   const estimatedSeconds = Math.max(10, Math.round(charCount / 5.5));
 
@@ -151,6 +153,27 @@ export const ScriptEditor: React.FC<ScriptEditorProps> = ({
               className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-100 resize-y leading-relaxed font-sans transition-all font-medium"
             />
           </div>
+
+          {charCount > 0 && (
+            <section aria-label="대본 훅 진단" className="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs">
+              <div className="flex items-center gap-2 font-bold text-slate-800">
+                <span>훅 진단</span>
+                <span className="text-lg">{diagnosis.score}점</span>
+                <span className="rounded bg-amber-100 px-2 py-1 text-amber-900">{diagnosis.grade}등급</span>
+                <progress aria-label="훅 점수" value={diagnosis.score} max={100} className="h-2 min-w-0 flex-1 accent-emerald-600" />
+              </div>
+              <ul className="flex flex-wrap gap-1.5">
+                {diagnosis.checks.map(check => (
+                  <li key={check.id} className={`rounded-full px-2 py-1 ${check.passed ? 'bg-emerald-100 text-emerald-900' : 'bg-slate-200 text-slate-700'}`}>
+                    <span aria-hidden="true">{check.passed ? '✓' : '○'} </span>
+                    <span className="sr-only">{check.passed ? '통과' : '보완 필요'} </span>
+                    {check.label}
+                  </li>
+                ))}
+              </ul>
+              <p className="text-slate-700">{diagnosis.topTip}</p>
+            </section>
+          )}
 
           <div className="flex items-center justify-between text-[11px] text-slate-500 pt-0.5">
             <span className="font-medium">💡 첫 문장에 시청자의 호기심을 유발하는 질문/파격 선언을 넣으면 알고리즘 노출도가 상승합니다.</span>
