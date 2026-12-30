@@ -22,8 +22,20 @@ Windows desktop app · Electron + React + TypeScript · FFmpeg / libass
 
 ---
 
+## ⚡ Quick Start
+
+1. **Install** — download the Windows installer from the [latest release](https://github.com/lsszz2100/kshorts-releases/releases/latest) and run it. Windows 10/11 64-bit; no separate Python or FFmpeg install is needed.
+2. **Open the "New Short" tab (새 쇼츠 만들기)** — type one topic line (for example a history or science topic) and pick a template and a voice preset.
+3. **Press the one-click render button** — the app writes the script, synthesizes the Korean voice-over, generates the scene images, burns in the subtitles, adds BGM with automatic ducking and renders a 9:16 MP4 with a thumbnail.
+4. **Save or schedule** — export the finished file, or turn on Auto-Pilot to schedule, upload to YouTube and post the first comment.
+
+All API keys are optional: the built-in rule-based script, Edge-TTS and the free image engine work without a key.
+
+---
+
 ## 📌 Contents
 
+- [Quick Start](#-quick-start)
 - [Sample output](#-sample-output)
 - [Screens](#-screens)
 - [Features](#-features)
