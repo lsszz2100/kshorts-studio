@@ -100,14 +100,13 @@ flowchart LR
 
 ## 🎧 录音素材包
 
-本仓库的音乐和音效由自带脚本（`scripts/generate-bgm.js`、`scripts/generate-sfx.js`）合成。当需要录音素材时——铺在旁白下的长环境声、界面点击声、其他语言的人声——我们自产自销了可商用、无需署名的素材包：
+本仓库的音乐和音效由自带脚本（`scripts/generate-bgm.js`、`scripts/generate-sfx.js`）合成。当需要录音素材时——环境与界面音效、其他语言的人声——我们自产自销了可商用、无需署名的素材包：
 
-- [Game Audio Kit Vol. 3](https://ranker41.gumroad.com/l/game-audio-kit-vol3) — 21 首环境/菜单音乐（60～180 秒，其中 20 首为循环版）、50 种界面与世界音效、7 种语言的 350 条界面语音和 84 条旁白。$5.99
-- [Game Audio Kit — 完整合集](https://ranker41.gumroad.com/l/game-audio-kit-bundle) — Vol. 1 + 2 + 3，1,400 多个文件。$12
-- [Vol. 1～4 完整合集（itch.io）](https://aiinnovationstudio.itch.io/game-audio-kit-complete-bundle) — 四个素材包一次下载（1.27 GB），最低 $12.99，可自愿多付。页面上有试听。
-- [免费 Lo-fi 样例](https://ranker41.gumroad.com/l/free-lofi-bgm-sample) — 单曲“2AM Desk”，含完整版与无缝循环版。$0
+- [免费 Game Audio 样例](https://ranker41.gumroad.com/l/game-audio-kit-vol4) — 26 种游戏音效和 12 条韩语语音，MP3 + WAV。$0
+- [Game Audio Kit Vol. 3](https://ranker41.gumroad.com/l/game-audio-kit-vol3) — 50 种环境与界面音效、7 种语言的 350 条界面语音和 84 条预告片旁白（968 个文件）。$4.99
+- [Game Audio Kit — 完整合集](https://ranker41.gumroad.com/l/game-audio-kit-bundle) — Vol. 1 + 2 + 3，987 个声音、1,974 个文件。$6.99 — 同样三卷也可在 [itch.io 完整合集](https://aiinnovationstudio.itch.io/game-audio-kit-complete-bundle) 以 $6.99 起获取。
 
-均为自产商品，每个包都附许可文件。用免费曲先确认 FFmpeg 合成链路没有问题，再考虑购买。
+均为自产商品，每个包都附许可文件。先用免费样例确认 FFmpeg 合成链路没有问题，再考虑购买。
 
 ---
 

@@ -152,14 +152,13 @@ flowchart LR
 
 ## 🎧 음원 팩
 
-이 저장소의 음악과 효과음은 자체 스크립트(`scripts/generate-bgm.js`, `scripts/generate-sfx.js`)로 합성합니다. 대신 녹음된 음원이 필요할 때 — 내레이션 아래 깔 긴 앰비언스, UI 클릭음, 다른 언어 음성 — 를 위해 출처 표기 없이 상업적으로 쓸 수 있는 팩을 직접 만들어 판매합니다.
+이 저장소의 음악과 효과음은 자체 스크립트(`scripts/generate-bgm.js`, `scripts/generate-sfx.js`)로 합성합니다. 대신 녹음된 음원이 필요할 때 — 앰비언스·UI 효과음, 다른 언어 음성 — 를 위해 출처 표기 없이 상업적으로 쓸 수 있는 팩을 직접 만들어 판매합니다.
 
-- [Game Audio Kit Vol. 3](https://ranker41.gumroad.com/l/game-audio-kit-vol3) — 앰비언스·메뉴 음악 21곡(60~180초, 20곡은 무한루프 편집), UI·월드 효과음 50종, 7개 언어 UI 음성 350개와 내레이션 84개. $5.99
-- [Game Audio Kit — 통합 번들](https://ranker41.gumroad.com/l/game-audio-kit-bundle) — Vol. 1 + 2 + 3, 1,400개 이상. $12
-- [Vol. 1~4 통합 번들 — itch.io](https://aiinnovationstudio.itch.io/game-audio-kit-complete-bundle) — 4개 팩 전체를 한 번에(1.27GB), 최소 $12.99에 원하는 금액 더 내기 선택 가능. 페이지에서 데모를 들을 수 있습니다.
-- [무료 로파이 샘플](https://ranker41.gumroad.com/l/free-lofi-bgm-sample) — "2AM Desk" 1곡, 원본과 무한루프 버전. $0
+- [무료 Game Audio 샘플](https://ranker41.gumroad.com/l/game-audio-kit-vol4) — 게임 효과음 26종과 한국어 음성 12줄, MP3 + WAV. $0
+- [Game Audio Kit Vol. 3](https://ranker41.gumroad.com/l/game-audio-kit-vol3) — 앰비언스·UI 효과음 50종, 7개 언어 UI 음성 350개와 트레일러 내레이션 84개(968파일). $4.99
+- [Game Audio Kit — 통합 번들](https://ranker41.gumroad.com/l/game-audio-kit-bundle) — Vol. 1 + 2 + 3, 987개 소리·1,974파일. $6.99 — 같은 3권을 [itch.io 통합 번들](https://aiinnovationstudio.itch.io/game-audio-kit-complete-bundle)에서도 $6.99부터.
 
-모두 직접 만든 상품이고 각 팩에 라이선스 파일이 들어 있습니다. 무료 곡 하나로 FFmpeg 합성 단계에서 문제가 없는지 먼저 확인할 수 있습니다.
+모두 직접 만든 상품이고 각 팩에 라이선스 파일이 들어 있습니다. 무료 샘플 하나로 FFmpeg 합성 단계에서 문제가 없는지 먼저 확인할 수 있습니다.
 
 ---
 

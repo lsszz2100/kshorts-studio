@@ -100,14 +100,13 @@ flowchart LR
 
 ## 🎧 録音音源パック
 
-このリポジトリの音楽と効果音は自前のスクリプト（`scripts/generate-bgm.js`、`scripts/generate-sfx.js`）で合成しています。録音された素材が必要なとき — ナレーションの下に敷く長めのアンビエンス、UI クリック音、他言語の音声 — のために、出典表示なしで商用利用できるパックを自ら制作・販売しています。
+このリポジトリの音楽と効果音は自前のスクリプト（`scripts/generate-bgm.js`、`scripts/generate-sfx.js`）で合成しています。録音された素材が必要なとき — アンビエンスや UI 効果音、他言語の音声 — のために、出典表示なしで商用利用できるパックを自ら制作・販売しています。
 
-- [Game Audio Kit Vol. 3](https://ranker41.gumroad.com/l/game-audio-kit-vol3) — アンビエンス・メニュー音楽 21 曲（60〜180秒、うち20曲はループ編集）、UI・ワールド効果音 50 種、7言語の UI 音声 350 本とナレーション 84 本。$5.99
-- [Game Audio Kit — 統合バンドル](https://ranker41.gumroad.com/l/game-audio-kit-bundle) — Vol. 1 + 2 + 3、1,400 ファイル以上。$12
-- [Vol. 1〜4 統合バンドル（itch.io）](https://aiinnovationstudio.itch.io/game-audio-kit-complete-bundle) — 4 パック全体を1回で（1.27 GB）、最低 $12.99 で追加金額も選択可能。ページでデモを試聴できます。
-- [無料ローファイサンプル](https://ranker41.gumroad.com/l/free-lofi-bgm-sample) — 「2AM Desk」1曲、フル版とシームレスループ。$0
+- [無料 Game Audio サンプル](https://ranker41.gumroad.com/l/game-audio-kit-vol4) — ゲーム効果音 26 種と韓国語ボイス 12 本、MP3 + WAV。$0
+- [Game Audio Kit Vol. 3](https://ranker41.gumroad.com/l/game-audio-kit-vol3) — アンビエンス・UI 効果音 50 種、7言語の UI 音声 350 本とトレーラーナレーション 84 本（968 ファイル）。$4.99
+- [Game Audio Kit — 統合バンドル](https://ranker41.gumroad.com/l/game-audio-kit-bundle) — Vol. 1 + 2 + 3、987 サウンド・1,974 ファイル。$6.99 — 同じ 3 巻を [itch.io の統合バンドル](https://aiinnovationstudio.itch.io/game-audio-kit-complete-bundle)でも $6.99 から。
 
-いずれも自社制作で、各パックにライセンスファイルが付属します。無料曲1つで FFmpeg の合成経路に問題がないかを先に確認できます。
+いずれも自社制作で、各パックにライセンスファイルが付属します。無料サンプル1つで FFmpeg の合成経路に問題がないかを先に確認できます。
 
 ---
 
