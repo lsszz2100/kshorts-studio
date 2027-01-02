@@ -11,10 +11,20 @@ Windows desktop app · Electron + React + TypeScript · FFmpeg / libass
 ![electron](https://img.shields.io/badge/Electron-React%20%2B%20Vite-8b5cf6)
 ![license](https://img.shields.io/badge/license-MIT-22c55e)
 [![CI](https://github.com/lsszz2100/kshorts-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/lsszz2100/kshorts-studio/actions/workflows/ci.yml)
+[![GitHub stars](https://img.shields.io/github/stars/lsszz2100/kshorts-studio?style=social)](https://github.com/lsszz2100/kshorts-studio/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/lsszz2100/kshorts-studio?style=social)](https://github.com/lsszz2100/kshorts-studio/forks)
 
 **English** · [한국어](README.ko.md) · [中文](README.zh.md) · [日本語](README.ja.md)
 
+[**⬇ Download for Windows (v1.4.18)**](https://github.com/lsszz2100/kshorts-releases/releases/latest) &nbsp;·&nbsp; [**⚡ Quick Start**](#-quick-start) &nbsp;·&nbsp; [**🖥 Screens**](#-screens)
+
+<img src="docs/screenshots/sample-frames.jpg" alt="Three frames from a real render made with free engines — title bar, 3-second hook line and keyword-highlighted subtitles" width="860">
+
+<sub>Three frames from a real render made with free engines only (no API keys). Input: one Korean topic sentence.</sub>
+
 <img src="docs/screenshots/dashboard.png" alt="K-Shorts Studio dashboard" width="860">
+
+<sub>The desktop app — script, voice, images, subtitles, BGM, YouTube upload and scheduling in one window.</sub>
 
 </div>
 
@@ -31,11 +41,21 @@ Windows desktop app · Electron + React + TypeScript · FFmpeg / libass
 
 All API keys are optional: the built-in rule-based script, Edge-TTS and the free image engine work without a key.
 
+### Why K-Shorts Studio
+
+- **No API keys required.** The built-in rule-based script, Edge-TTS voice and a free image engine work out of the box; Gemini, OpenAI, ElevenLabs, Pexels, Pixabay and others are optional upgrades.
+- **Runs locally on Windows.** Rendering uses the bundled FFmpeg (no separate install), detects NVENC/QSV/AMF GPU encoders and falls back to CPU. Keys and the license key are encrypted with the OS keystore (Windows DPAPI).
+- **One sentence → one scene, up to 8 scenes.** Word-level karaoke subtitles, keyword highlighting, a top title bar and a 3-second hook intro are burned in with libass (ASS).
+- **Batch and Auto-Pilot.** Queue topics from a list or spreadsheet, render in parallel, then schedule, upload to YouTube and post the first comment automatically — skipping topics already covered.
+- **Hook Doctor.** Scores your script locally out of 100 across six checks (opening line, pacing, call to action…) and tells you what to fix before you render.
+- **Long-form → shorts and translation.** Cut segments of a landscape video into 9:16, and translate titles and scripts into English, Japanese and Spanish.
+
 ---
 
 ## 📌 Contents
 
 - [Quick Start](#-quick-start)
+- [Why K-Shorts Studio](#why-k-shorts-studio)
 - [Sample output](#-sample-output)
 - [Screens](#-screens)
 - [Features](#-features)
@@ -47,6 +67,7 @@ All API keys are optional: the built-in rule-based script, Edge-TTS and the free
 - [License keys and admin edition](#-license-keys-and-admin-edition)
 - [Data and security](#-data-and-security)
 - [Project layout](#-project-layout)
+- [Contributing](#-contributing)
 - [License](#-license)
 
 ---
@@ -183,7 +204,7 @@ npm start       # run
 | Command | Description |
 |---|---|
 | `npm run dev` | Run with the dev server (live UI reload) |
-| `node scripts/test-features-runtime.js` | Feature tests (493 checks) |
+| `node scripts/test-features-runtime.js` | Feature tests (460+ checks) |
 | `npx tsc --noEmit` | Type check |
 
 > 💡 Edge-TTS is installed into the user folder on first use. If the PC has no Python, an embedded Python is installed as well.
@@ -246,6 +267,14 @@ kshorts-app/
 
 ---
 
+## 🤝 Contributing
+
+- **Found a render bug or a missing preset?** Open an [issue](https://github.com/lsszz2100/kshorts-studio/issues) with the topic, the chosen engines and the log line — reproducible reports get fixed fastest.
+- **Pull requests** should keep `node scripts/test-features-runtime.js` green and `npx tsc --noEmit` clean.
+- This is a Windows-first desktop app with a Korean UI; suggestions for English UI strings are welcome in issues before large PRs.
+
+---
+
 ## 📄 License
 
 [MIT](LICENSE)
@@ -255,6 +284,6 @@ kshorts-app/
 ## ⭐ If this saves you a render
 
 - **Star the repository.** Stars are how other creators find it in GitHub search, and they are the first thing a new visitor checks.
-- **Open an issue** when a render fails or a preset misses. The feature suite (`node scripts/test-features-runtime.js`, 462 checks) runs in seconds, so a fix can be verified the same day.
+- **Open an issue** when a render fails or a preset misses. The feature suite (`node scripts/test-features-runtime.js`, 460+ checks) runs in seconds, so a fix can be verified the same day.
 
 [![GitHub stars](https://img.shields.io/github/stars/lsszz2100/kshorts-studio?style=social)](https://github.com/lsszz2100/kshorts-studio) [![GitHub forks](https://img.shields.io/github/forks/lsszz2100/kshorts-studio?style=social)](https://github.com/lsszz2100/kshorts-studio/forks)
